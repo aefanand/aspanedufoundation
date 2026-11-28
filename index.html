@@ -1,0 +1,1281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Aspan Education Foundation — Learn. Grow. Achieve.</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+/* =====================================================
+   Aspan Education Foundation — Global Stylesheet
+   Brand: Forest Green / Gold / Cream Ivory
+   ===================================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Inter:wght@300;400;500;600&display=swap');
+
+:root {
+  --forest:   #0B3D2E;
+  --sage:     #6B8F71;
+  --cream:    #FAF8F1;
+  --terra:    #D46A4B;
+  --gold:     #D4AF37;
+  --charcoal: #1F2937;
+  --white:    #ffffff;
+  --text:     #2d3748;
+  --muted:    #6b7280;
+  --border:   rgba(11,61,46,.12);
+
+  --ff-display: 'Playfair Display', Georgia, serif;
+  --ff-body:    'Inter', system-ui, sans-serif;
+
+  --radius:  10px;
+  --shadow:  0 4px 24px rgba(11,61,46,.10);
+  --shadow-lg: 0 12px 48px rgba(11,61,46,.16);
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: var(--ff-body);
+  color: var(--text);
+  background: var(--cream);
+  line-height: 1.65;
+  font-size: 16px;
+}
+
+img { display: block; max-width: 100%; }
+a  { color: inherit; text-decoration: none; }
+ul { list-style: none; }
+
+/* ---- UTILITY ---- */
+.container { max-width: 1160px; margin: 0 auto; padding: 0 24px; }
+.btn {
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 12px 28px; border-radius: 50px; font-family: var(--ff-body);
+  font-size: 14px; font-weight: 600; cursor: pointer; border: none;
+  transition: transform .2s, box-shadow .2s;
+}
+.btn:hover { transform: translateY(-2px); box-shadow: var(--shadow); }
+.btn-gold    { background: var(--gold); color: var(--forest); }
+.btn-forest  { background: var(--forest); color: var(--white); }
+.btn-outline { background: transparent; border: 2px solid var(--gold); color: var(--gold); }
+.btn-outline:hover { background: var(--gold); color: var(--forest); }
+
+.section { padding: 80px 0; }
+.section-sm { padding: 56px 0; }
+
+.eyebrow {
+  display: inline-flex; align-items: center; gap: 8px;
+  font-size: 12px; font-weight: 600; letter-spacing: .08em;
+  color: var(--gold); text-transform: uppercase; margin-bottom: 10px;
+}
+.eyebrow::before, .eyebrow::after {
+  content: ''; width: 32px; height: 2px; background: var(--gold);
+}
+
+.section-title {
+  font-family: var(--ff-display);
+  font-size: clamp(28px, 4vw, 42px);
+  color: var(--forest); line-height: 1.2; margin-bottom: 14px;
+}
+
+.section-sub { color: var(--muted); max-width: 560px; font-size: 15px; }
+.center { text-align: center; }
+.center .section-sub { margin: 0 auto; }
+
+/* =====================================================
+   TOP BAR
+   ===================================================== */
+.topbar {
+  background: var(--forest);
+  color: rgba(255,255,255,.85);
+  font-size: 12.5px;
+  padding: 8px 0;
+}
+.topbar .container {
+  display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;
+}
+.topbar-left { display: flex; align-items: center; gap: 20px; }
+.topbar-left a { display: flex; align-items: center; gap: 6px; color: rgba(255,255,255,.8); }
+.topbar-left a:hover { color: var(--gold); }
+.topbar-socials { display: flex; gap: 10px; }
+.topbar-socials a {
+  width: 26px; height: 26px; border-radius: 50%;
+  background: rgba(255,255,255,.12); display: flex; align-items: center; justify-content: center;
+  color: white; font-size: 11px; transition: background .2s;
+}
+.topbar-socials a:hover { background: var(--gold); color: var(--forest); }
+
+/* =====================================================
+   NAVBAR
+   ===================================================== */
+.navbar {
+  background: var(--white);
+  position: sticky; top: 0; z-index: 900;
+  box-shadow: 0 2px 16px rgba(0,0,0,.07);
+}
+.navbar .container {
+  display: flex; align-items: center; justify-content: space-between; height: 72px;
+}
+.nav-brand { display: flex; align-items: center; gap: 12px; }
+.nav-logo {
+  width: 54px; height: 54px; border-radius: 50%;
+  background: var(--forest); display: flex; align-items: center; justify-content: center;
+  overflow: hidden;
+}
+.nav-logo svg { width: 32px; height: 32px; }
+.nav-brand-text { line-height: 1.2; }
+.nav-brand-text strong { font-family: var(--ff-display); font-size: 15px; color: var(--forest); display: block; }
+.nav-brand-text span { font-size: 10px; color: var(--muted); letter-spacing: .05em; }
+
+.nav-links { display: flex; align-items: center; gap: 4px; }
+.nav-links a {
+  padding: 8px 14px; border-radius: 6px; font-size: 14px; font-weight: 500;
+  color: var(--charcoal); transition: color .2s, background .2s;
+  position: relative;
+}
+.nav-links a:hover, .nav-links a.active { color: var(--forest); background: rgba(11,61,46,.06); }
+.nav-links a.active::after {
+  content: ''; position: absolute; bottom: 2px; left: 14px; right: 14px;
+  height: 2px; background: var(--gold); border-radius: 2px;
+}
+
+/* Dropdown */
+.nav-dropdown { position: relative; }
+.nav-dropdown > a { display: flex; align-items: center; gap: 4px; }
+.dropdown-menu {
+  position: absolute; top: calc(100% + 8px); left: 0;
+  background: white; border-radius: var(--radius);
+  box-shadow: var(--shadow-lg); min-width: 200px;
+  opacity: 0; visibility: hidden; transform: translateY(8px);
+  transition: all .2s; z-index: 100; overflow: hidden;
+}
+.nav-dropdown:hover .dropdown-menu { opacity: 1; visibility: visible; transform: translateY(0); }
+.dropdown-menu a {
+  display: block; padding: 10px 18px; font-size: 13.5px; border-radius: 0;
+  border-bottom: 1px solid var(--border);
+}
+.dropdown-menu a:last-child { border-bottom: none; }
+
+.nav-cta { margin-left: 12px; }
+.hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; }
+.hamburger span { width: 24px; height: 2px; background: var(--charcoal); border-radius: 2px; transition: all .3s; }
+
+/* =====================================================
+   HERO
+   ===================================================== */
+.hero {
+  position: relative; overflow: hidden;
+  background: var(--forest);
+  min-height: 92vh; display: flex; align-items: center;
+}
+.hero-bg {
+  position: absolute; inset: 0; z-index: 0;
+  background: url('https://images.unsplash.com/photo-1580582932707-520aed937b7b?w=1600&q=80') center/cover no-repeat;
+  opacity: .18;
+}
+.hero-wave {
+  position: absolute; bottom: -1px; left: 0; right: 0; z-index: 2;
+}
+.hero .container {
+  position: relative; z-index: 3;
+  display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center;
+  padding-top: 60px; padding-bottom: 100px;
+}
+.hero-content { color: white; }
+.hero-eyebrow {
+  display: inline-flex; align-items: center; gap: 10px;
+  font-size: 12px; font-weight: 600; letter-spacing: .1em;
+  color: var(--gold); text-transform: uppercase; margin-bottom: 18px;
+}
+.hero-eyebrow::before { content: ''; width: 36px; height: 2px; background: var(--gold); }
+
+.hero-title {
+  font-family: var(--ff-display); font-size: clamp(36px, 5vw, 60px);
+  line-height: 1.1; margin-bottom: 20px; color: white;
+}
+.hero-title em { font-style: italic; color: var(--gold); }
+.hero-desc { font-size: 16px; color: rgba(255,255,255,.75); max-width: 440px; margin-bottom: 32px; line-height: 1.7; }
+.hero-ctas { display: flex; gap: 14px; flex-wrap: wrap; }
+
+.hero-badges {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 48px;
+}
+.hero-badge {
+  background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.15);
+  border-radius: var(--radius); padding: 18px; backdrop-filter: blur(8px);
+}
+.hero-badge strong { font-family: var(--ff-display); font-size: 28px; color: var(--gold); display: block; }
+.hero-badge span { font-size: 12px; color: rgba(255,255,255,.65); }
+
+.hero-image-side { position: relative; }
+.hero-img-frame {
+  border-radius: 20px; overflow: hidden;
+  border: 3px solid rgba(212,175,55,.3);
+  box-shadow: var(--shadow-lg);
+  aspect-ratio: 4/5;
+  background: rgba(255,255,255,.05);
+}
+.hero-img-frame img { width: 100%; height: 100%; object-fit: cover; }
+
+.hero-pill {
+  position: absolute; bottom: 32px; left: -20px;
+  background: white; border-radius: 50px; padding: 12px 20px;
+  display: flex; align-items: center; gap: 10px;
+  box-shadow: var(--shadow-lg); font-size: 13px; font-weight: 600; color: var(--forest);
+}
+.hero-pill-icon {
+  width: 36px; height: 36px; border-radius: 50%;
+  background: var(--gold); display: flex; align-items: center; justify-content: center;
+  font-size: 16px;
+}
+
+/* =====================================================
+   PILLARS STRIP
+   ===================================================== */
+.pillars {
+  background: white;
+  box-shadow: var(--shadow);
+  position: relative; z-index: 4;
+  margin-top: -24px;
+}
+.pillars .container {
+  display: grid; grid-template-columns: repeat(4, 1fr);
+}
+.pillar {
+  padding: 28px 20px; text-align: center;
+  border-right: 1px solid var(--border);
+  display: flex; flex-direction: column; align-items: center; gap: 10px;
+}
+.pillar:last-child { border-right: none; }
+.pillar-icon {
+  width: 50px; height: 50px; border-radius: 12px;
+  background: rgba(11,61,46,.07);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 22px; color: var(--forest);
+}
+.pillar h4 { font-size: 14px; font-weight: 600; color: var(--charcoal); }
+.pillar p  { font-size: 12px; color: var(--muted); }
+
+/* =====================================================
+   ABOUT SECTION
+   ===================================================== */
+.about-grid {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 72px; align-items: center;
+}
+.about-img-wrap { position: relative; }
+.about-img-main {
+  border-radius: 16px; overflow: hidden;
+  aspect-ratio: 4/5; box-shadow: var(--shadow-lg);
+}
+.about-img-main img { width: 100%; height: 100%; object-fit: cover; }
+.about-img-accent {
+  position: absolute; bottom: -24px; right: -24px;
+  width: 48%; border-radius: 12px; overflow: hidden;
+  border: 4px solid var(--cream); box-shadow: var(--shadow);
+  aspect-ratio: 4/3;
+}
+.about-img-accent img { width: 100%; height: 100%; object-fit: cover; }
+.about-leaf {
+  position: absolute; top: -20px; left: -20px; opacity: .15;
+  width: 80px; color: var(--sage);
+}
+
+.about-content { padding-left: 12px; }
+.about-features { margin: 28px 0; display: flex; flex-direction: column; gap: 16px; }
+.about-feat {
+  display: flex; gap: 14px; align-items: flex-start;
+}
+.about-feat-icon {
+  width: 42px; height: 42px; min-width: 42px; border-radius: 10px;
+  background: rgba(11,61,46,.08); display: flex; align-items: center; justify-content: center;
+  font-size: 18px; color: var(--forest);
+}
+.about-feat h5 { font-size: 14px; font-weight: 600; margin-bottom: 2px; color: var(--charcoal); }
+.about-feat p  { font-size: 13px; color: var(--muted); }
+
+/* =====================================================
+   PROGRAMS
+   ===================================================== */
+.programs-bg { background: var(--forest); color: white; }
+.programs-bg .section-title { color: white; }
+.programs-bg .section-sub { color: rgba(255,255,255,.65); }
+.programs-bg .eyebrow { color: var(--gold); }
+.programs-bg .eyebrow::before, .programs-bg .eyebrow::after { background: var(--gold); }
+
+.programs-grid {
+  display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; margin-top: 44px;
+}
+.program-card {
+  background: rgba(255,255,255,.07); border: 1px solid rgba(255,255,255,.12);
+  border-radius: 14px; padding: 28px 22px;
+  transition: background .25s, transform .25s;
+  cursor: pointer;
+}
+.program-card:hover { background: rgba(212,175,55,.15); transform: translateY(-4px); }
+.prog-icon { font-size: 32px; margin-bottom: 14px; }
+.program-card h3 { font-family: var(--ff-display); font-size: 17px; color: white; margin-bottom: 6px; }
+.program-card .grades { font-size: 12px; color: var(--gold); font-weight: 600; margin-bottom: 10px; display: block; }
+.program-card p { font-size: 13px; color: rgba(255,255,255,.60); line-height: 1.6; }
+.prog-link {
+  display: inline-flex; align-items: center; gap: 6px; margin-top: 16px;
+  font-size: 13px; font-weight: 600; color: var(--gold);
+}
+
+/* =====================================================
+   FACILITIES
+   ===================================================== */
+.facilities-grid {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 32px; align-items: center; margin-top: 48px;
+}
+.facilities-left p { color: var(--muted); margin: 16px 0 28px; line-height: 1.75; max-width: 460px; }
+.fac-list { display: flex; flex-direction: column; gap: 12px; }
+.fac-item { display: flex; align-items: center; gap: 12px; font-size: 14px; }
+.fac-item::before { content: '✦'; color: var(--gold); font-size: 10px; }
+
+.facilities-imgs {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 14px;
+}
+.fac-img { border-radius: 12px; overflow: hidden; aspect-ratio: 4/3; }
+.fac-img:first-child { grid-column: span 2; aspect-ratio: 16/7; }
+.fac-img img { width: 100%; height: 100%; object-fit: cover; transition: transform .4s; }
+.fac-img:hover img { transform: scale(1.04); }
+
+/* =====================================================
+   ACHIEVEMENTS BANNER
+   ===================================================== */
+.achievement-banner {
+  background: linear-gradient(135deg, var(--gold) 0%, #b8961e 100%);
+  padding: 60px 0;
+}
+.achievement-grid {
+  display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px;
+}
+.achievement-item { text-align: center; }
+.achievement-item strong {
+  font-family: var(--ff-display); font-size: 48px; display: block;
+  color: var(--forest); line-height: 1;
+}
+.achievement-item span { font-size: 14px; color: rgba(11,61,46,.75); font-weight: 500; display: block; margin-top: 4px; }
+
+/* =====================================================
+   TESTIMONIALS
+   ===================================================== */
+.testimonials-bg { background: white; }
+.testimonial-track {
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-top: 44px;
+}
+.testimonial-card {
+  background: var(--cream); border-radius: 16px; padding: 32px;
+  position: relative; border: 1px solid var(--border);
+}
+.quote-mark {
+  font-family: var(--ff-display); font-size: 80px; line-height: 1;
+  color: var(--gold); opacity: .4; position: absolute; top: 12px; right: 24px;
+}
+.testimonial-card p { font-size: 14.5px; line-height: 1.75; color: var(--charcoal); margin-bottom: 20px; font-style: italic; }
+.testimonial-author { display: flex; align-items: center; gap: 12px; }
+.author-avatar {
+  width: 44px; height: 44px; border-radius: 50%; overflow: hidden;
+  background: var(--sage); display: flex; align-items: center; justify-content: center;
+  font-size: 18px; color: white; border: 2px solid var(--gold);
+}
+.author-avatar img { width: 100%; height: 100%; object-fit: cover; }
+.author-name { font-weight: 600; font-size: 14px; color: var(--forest); }
+.author-role { font-size: 12px; color: var(--muted); }
+
+/* =====================================================
+   CONTACT SECTION
+   ===================================================== */
+.contact-grid {
+  display: grid; grid-template-columns: 1fr 1.3fr; gap: 56px; align-items: start; margin-top: 48px;
+}
+.contact-info { }
+.contact-info h3 { font-family: var(--ff-display); font-size: 24px; color: var(--forest); margin-bottom: 14px; }
+.contact-info p { color: var(--muted); font-size: 14px; line-height: 1.75; margin-bottom: 28px; }
+.contact-items { display: flex; flex-direction: column; gap: 18px; }
+.contact-item { display: flex; align-items: flex-start; gap: 14px; }
+.c-icon {
+  width: 44px; height: 44px; min-width: 44px; border-radius: 10px;
+  background: rgba(11,61,46,.09); display: flex; align-items: center; justify-content: center;
+  font-size: 18px; color: var(--forest);
+}
+.c-label { font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: .06em; }
+.c-val { font-size: 14px; font-weight: 600; color: var(--charcoal); margin-top: 2px; }
+
+.contact-form {
+  background: white; border-radius: 16px; padding: 36px;
+  box-shadow: var(--shadow);
+}
+.contact-form h3 { font-family: var(--ff-display); font-size: 20px; color: var(--forest); margin-bottom: 24px; }
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.form-group { margin-bottom: 18px; }
+.form-group label { display: block; font-size: 12px; font-weight: 600; color: var(--charcoal); margin-bottom: 6px; }
+.form-group input,
+.form-group select,
+.form-group textarea {
+  width: 100%; padding: 11px 14px; border: 1.5px solid var(--border);
+  border-radius: 8px; font-family: var(--ff-body); font-size: 14px;
+  color: var(--text); background: var(--cream); transition: border-color .2s;
+  outline: none;
+}
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus { border-color: var(--forest); background: white; }
+.form-group textarea { resize: vertical; min-height: 110px; }
+.form-submit { width: 100%; padding: 14px; border-radius: 50px; }
+
+/* =====================================================
+   FOOTER
+   ===================================================== */
+.footer { background: var(--charcoal); color: rgba(255,255,255,.75); padding: 72px 0 0; }
+.footer-grid {
+  display: grid; grid-template-columns: 2fr 1fr 1fr 1.3fr; gap: 48px;
+  padding-bottom: 48px; border-bottom: 1px solid rgba(255,255,255,.08);
+}
+.footer-brand strong { font-family: var(--ff-display); font-size: 18px; color: white; display: block; margin: 12px 0 8px; }
+.footer-brand p { font-size: 13.5px; line-height: 1.7; max-width: 280px; }
+.footer-logo { width: 50px; height: 50px; border-radius: 50%; background: var(--forest); display: flex; align-items: center; justify-content: center; }
+.footer-socials { display: flex; gap: 10px; margin-top: 20px; }
+.footer-socials a {
+  width: 36px; height: 36px; border-radius: 50%;
+  background: rgba(255,255,255,.08); display: flex; align-items: center; justify-content: center;
+  font-size: 14px; color: rgba(255,255,255,.7); transition: all .2s;
+}
+.footer-socials a:hover { background: var(--gold); color: var(--forest); }
+
+.footer-col h4 { font-size: 13px; font-weight: 600; color: white; letter-spacing: .05em; margin-bottom: 16px; }
+.footer-col ul li { margin-bottom: 10px; }
+.footer-col ul li a { font-size: 13px; color: rgba(255,255,255,.60); transition: color .2s; }
+.footer-col ul li a:hover { color: var(--gold); }
+
+.footer-newsletter p { font-size: 13px; margin-bottom: 14px; }
+.footer-newsletter form { display: flex; gap: 0; }
+.footer-newsletter input {
+  flex: 1; padding: 10px 14px; border: none; border-radius: 50px 0 0 50px;
+  font-size: 13px; outline: none;
+}
+.footer-newsletter button {
+  padding: 10px 18px; background: var(--gold); color: var(--forest);
+  border: none; border-radius: 0 50px 50px 0; cursor: pointer; font-weight: 600; font-size: 13px;
+  transition: background .2s;
+}
+.footer-newsletter button:hover { background: var(--terra); color: white; }
+
+.footer-bottom {
+  padding: 20px 0; display: flex; justify-content: space-between; align-items: center;
+  flex-wrap: wrap; gap: 10px; font-size: 12.5px; color: rgba(255,255,255,.4);
+}
+.footer-bottom a { color: rgba(255,255,255,.6); }
+.footer-bottom a:hover { color: var(--gold); }
+
+/* =====================================================
+   FLOATING BUTTONS
+   ===================================================== */
+.float-btn {
+  position: fixed; bottom: 28px; z-index: 9999;
+  width: 56px; height: 56px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  box-shadow: 0 6px 24px rgba(0,0,0,.25); transition: transform .2s, box-shadow .2s;
+  text-decoration: none; cursor: pointer;
+}
+.float-btn:hover { transform: scale(1.1); box-shadow: 0 10px 32px rgba(0,0,0,.3); }
+.float-wa  { right: 28px; background: #25D366; color: white; }
+.float-tel { left: 28px; background: var(--forest); color: white; }
+.float-btn svg { width: 26px; height: 26px; fill: white; }
+
+.float-label {
+  position: absolute; bottom: 62px;
+  background: var(--charcoal); color: white; font-size: 11px; font-weight: 600;
+  padding: 4px 10px; border-radius: 20px; white-space: nowrap;
+  opacity: 0; transition: opacity .2s;
+}
+.float-btn:hover .float-label { opacity: 1; }
+
+/* =====================================================
+   INNER PAGE HERO
+   ===================================================== */
+.page-hero {
+  background: var(--forest); padding: 80px 0 60px; text-align: center; color: white;
+  position: relative; overflow: hidden;
+}
+.page-hero::after {
+  content: ''; position: absolute; inset: 0;
+  background: url('https://images.unsplash.com/photo-1523050854058-8df90110c9f1?w=1200&q=60') center/cover;
+  opacity: .1;
+}
+.page-hero .container { position: relative; z-index: 2; }
+.page-hero h1 { font-family: var(--ff-display); font-size: clamp(32px, 5vw, 52px); color: white; margin-bottom: 10px; }
+.page-hero p { color: rgba(255,255,255,.70); font-size: 16px; }
+.breadcrumb { display: flex; justify-content: center; gap: 8px; font-size: 13px; color: rgba(255,255,255,.5); margin-bottom: 16px; }
+.breadcrumb a { color: var(--gold); }
+.breadcrumb span::before { content: '/'; margin-right: 8px; }
+
+/* =====================================================
+   CARDS (generic)
+   ===================================================== */
+.card-grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-top: 44px; }
+.card-grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; margin-top: 44px; }
+.info-card {
+  background: white; border-radius: 14px; padding: 28px;
+  box-shadow: var(--shadow); border: 1px solid var(--border);
+  transition: transform .25s;
+}
+.info-card:hover { transform: translateY(-4px); }
+.info-card-icon { font-size: 32px; margin-bottom: 14px; }
+.info-card h3 { font-family: var(--ff-display); font-size: 18px; color: var(--forest); margin-bottom: 8px; }
+.info-card p { font-size: 14px; color: var(--muted); line-height: 1.7; }
+
+/* =====================================================
+   MAP PLACEHOLDER
+   ===================================================== */
+.map-wrap {
+  border-radius: 16px; overflow: hidden; height: 320px;
+  background: rgba(11,61,46,.08); display: flex; align-items: center; justify-content: center;
+  font-size: 48px; margin-top: 48px;
+}
+
+/* =====================================================
+   NOTICE BAR
+   ===================================================== */
+.notice-bar {
+  background: var(--gold); color: var(--forest);
+  padding: 10px 0; overflow: hidden;
+}
+.notice-track {
+  display: flex; gap: 60px; white-space: nowrap;
+  animation: scroll-track 24s linear infinite;
+}
+.notice-track span { font-size: 13px; font-weight: 600; }
+.notice-track span::before { content: '★ '; }
+@keyframes scroll-track { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+/* WHY CHOOSE US */
+.why-grid {
+  display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; margin-top: 44px;
+}
+.why-card {
+  display: flex; gap: 16px; background: white;
+  border-radius: 14px; padding: 24px; border: 1px solid var(--border); align-items: flex-start;
+}
+.why-num {
+  font-family: var(--ff-display); font-size: 36px; color: rgba(11,61,46,.12);
+  font-weight: 700; line-height: 1; min-width: 40px;
+}
+.why-card h4 { font-size: 15px; font-weight: 600; color: var(--forest); margin-bottom: 6px; }
+.why-card p { font-size: 13px; color: var(--muted); line-height: 1.65; }
+
+/* =====================================================
+   BACK TO TOP
+   ===================================================== */
+.back-top {
+  position: fixed; bottom: 100px; right: 28px; z-index: 9000;
+  width: 40px; height: 40px; border-radius: 50%;
+  background: var(--forest); color: white;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 16px; cursor: pointer; opacity: 0; transition: opacity .3s;
+  box-shadow: var(--shadow);
+}
+.back-top.show { opacity: 1; }
+
+/* =====================================================
+   RESPONSIVE
+   ===================================================== */
+@media (max-width: 1024px) {
+  .hero .container { grid-template-columns: 1fr; gap: 40px; padding-bottom: 60px; }
+  .hero-image-side { display: none; }
+  .about-grid { grid-template-columns: 1fr; gap: 40px; }
+  .about-img-wrap { display: none; }
+  .programs-grid { grid-template-columns: repeat(2, 1fr); }
+  .footer-grid { grid-template-columns: 1fr 1fr; gap: 32px; }
+  .pillars .container { grid-template-columns: repeat(2, 1fr); }
+  .pillar:nth-child(2) { border-right: none; }
+}
+
+@media (max-width: 768px) {
+  .topbar-left { flex-wrap: wrap; gap: 10px; }
+  .nav-links, .nav-cta { display: none; }
+  .hamburger { display: flex; }
+  .mobile-menu {
+    display: none; position: absolute; top: 100%; left: 0; right: 0;
+    background: white; box-shadow: var(--shadow); padding: 16px 24px; z-index: 800;
+  }
+  .mobile-menu.open { display: flex; flex-direction: column; gap: 4px; }
+  .mobile-menu a { padding: 10px 0; font-size: 15px; border-bottom: 1px solid var(--border); font-weight: 500; }
+  .hero-badges { grid-template-columns: 1fr 1fr; }
+  .programs-grid { grid-template-columns: 1fr; }
+  .achievement-grid { grid-template-columns: repeat(2, 1fr); gap: 32px; }
+  .testimonial-track { grid-template-columns: 1fr; }
+  .contact-grid { grid-template-columns: 1fr; }
+  .form-row { grid-template-columns: 1fr; }
+  .facilities-grid { grid-template-columns: 1fr; }
+  .footer-grid { grid-template-columns: 1fr; gap: 28px; }
+  .card-grid-3 { grid-template-columns: 1fr; }
+  .card-grid-2 { grid-template-columns: 1fr; }
+  .why-grid { grid-template-columns: 1fr; }
+  .pillars .container { grid-template-columns: 1fr 1fr; }
+}
+
+@media (max-width: 480px) {
+  .hero-badges { grid-template-columns: 1fr; }
+  .achievement-grid { grid-template-columns: 1fr 1fr; }
+  .float-btn { width: 50px; height: 50px; }
+  .float-wa  { right: 16px; bottom: 20px; }
+  .float-tel { left: 16px; bottom: 20px; }
+}
+
+/* ===== ABOUT PAGE EXTRAS ===== */
+.prog-detail { display:grid; grid-template-columns:1fr 1.2fr; gap:56px; align-items:center; padding:56px 0; border-bottom:1px solid var(--border); }
+.prog-detail:last-child { border-bottom:none; }
+.prog-detail.reverse { direction:rtl; }
+.prog-detail.reverse > * { direction:ltr; }
+.prog-img { border-radius:16px; overflow:hidden; aspect-ratio:16/10; }
+.prog-img img { width:100%; height:100%; object-fit:cover; }
+.about-section { background: white; }
+.vision-mission-grid { display:grid; grid-template-columns:1fr 1fr; gap:40px; }
+.stat-trio { display:grid; grid-template-columns:1fr 1fr 1fr; gap:20px; margin-top:28px; }
+.stat-box { text-align:center; padding:16px; background:var(--cream); border-radius:12px; }
+.stat-box .num { font-family:var(--ff-display); font-size:32px; color:var(--forest); font-weight:700; }
+.stat-box .lbl { font-size:12px; color:var(--muted); }
+.leader-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:24px; margin-top:44px; }
+.leader-card { background:white; border-radius:14px; padding:28px; box-shadow:var(--shadow); border:1px solid var(--border); text-align:center; transition:transform .25s; }
+.leader-card:hover { transform:translateY(-4px); }
+.leader-avatar { width:80px; height:80px; border-radius:50%; overflow:hidden; margin:0 auto 16px; border:3px solid var(--gold); }
+.leader-avatar img { width:100%; height:100%; object-fit:cover; }
+.leader-role { font-size:12px; color:var(--gold); font-weight:600; margin-bottom:10px; display:block; }
+.award-row { display:flex; flex-wrap:wrap; gap:20px; justify-content:center; margin-top:36px; }
+.award-box { background:var(--cream); border:1px solid var(--border); border-radius:12px; padding:24px 32px; text-align:center; min-width:160px; }
+.award-box .ico { font-size:36px; margin-bottom:8px; }
+.award-box .ttl { font-weight:600; font-size:14px; color:var(--forest); }
+.award-box .sub { font-size:12px; color:var(--muted); }
+@media(max-width:768px){
+  .vision-mission-grid { grid-template-columns:1fr; }
+  .leader-grid { grid-template-columns:1fr; }
+  .stat-trio { grid-template-columns:1fr 1fr; }
+  .prog-detail { grid-template-columns:1fr; }
+  .prog-detail.reverse { direction:ltr; }
+}
+</style>
+</head>
+<body>
+
+<!-- TOP BAR -->
+<div class="topbar">
+  <div class="container">
+    <div class="topbar-left">
+      <a href="tel:+918780972908">📞 +91 87809 72908</a>
+      <a href="mailto:info@mis.edu.in">✉ info@mis.edu.in</a>
+      <a href="#">📍 Anand, Gujarat, India</a>
+    </div>
+    <div class="topbar-socials">
+      <a href="#" aria-label="Facebook">f</a>
+      <a href="#" aria-label="YouTube">▶</a>
+      <a href="#" aria-label="LinkedIn">in</a>
+      <a href="#" aria-label="Instagram">◎</a>
+    </div>
+  </div>
+</div>
+
+<!-- NAVBAR -->
+<nav class="navbar">
+  <div class="container">
+    <a href="#home" class="nav-brand">
+      <div class="nav-logo">
+        <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="24" cy="24" r="22" fill="#0B3D2E" stroke="#D4AF37" stroke-width="2"/>
+          <path d="M14 32 L24 14 L34 32" stroke="#D4AF37" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+          <path d="M18 26 L30 26" stroke="#D4AF37" stroke-width="2" stroke-linecap="round"/>
+          <circle cx="24" cy="12" r="3" fill="#D4AF37"/>
+          <path d="M20 34 Q24 30 28 34" stroke="white" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <div class="nav-brand-text">
+        <strong>Aspan Education Foundation</strong>
+        <span>Learn • Grow • Achieve</span>
+      </div>
+    </a>
+    <div class="nav-links">
+      <a href="#home" class="active">Home</a>
+      <a href="#about">About</a>
+      <a href="#programs">Programs</a>
+      <a href="#facilities">Facilities</a>
+      <a href="#testimonials">Parents</a>
+      <a href="#contact">Contact</a>
+    </div>
+    <a href="#contact" class="btn btn-gold nav-cta">Apply Now →</a>
+    <div class="hamburger" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </div>
+  </div>
+  <div class="mobile-menu">
+    <a href="#home">Home</a>
+    <a href="#about">About</a>
+    <a href="#programs">Programs</a>
+    <a href="#facilities">Facilities</a>
+    <a href="#testimonials">Parents</a>
+    <a href="#contact">Contact</a>
+    <a href="#contact" class="btn btn-gold" style="margin-top:8px;border-radius:50px;">Apply Now →</a>
+  </div>
+</nav>
+
+<!-- NOTICE BAR -->
+<div class="notice-bar">
+  <div class="notice-track" aria-hidden="true">
+    <span>Admissions Open for 2025–26</span>
+    <span>CBSE Affiliated School</span>
+    <span>100% Board Exam Success Rate</span>
+    <span>State Champions in Science Olympiad 2024</span>
+    <span>Best School Award — Bangalore 2024</span>
+    <span>Admissions Open for 2025–26</span>
+    <span>CBSE Affiliated School</span>
+    <span>100% Board Exam Success Rate</span>
+    <span>State Champions in Science Olympiad 2024</span>
+    <span>Best School Award — Bangalore 2024</span>
+  </div>
+</div>
+
+<!-- ========================================================= HOME -->
+<section class="hero" id="home">
+  <div class="hero-bg" aria-hidden="true"></div>
+  <div class="container">
+    <div class="hero-content">
+      <div class="hero-eyebrow">Welcome to Aspan Education Foundation</div>
+      <h1 class="hero-title">
+        Nurturing Young Minds<br>
+        for a <em>Brighter Future</em>
+      </h1>
+      <p class="hero-desc">
+        Academic excellence, character building, and holistic development in a safe and inspiring learning environment since 2001.
+      </p>
+      <div class="hero-ctas">
+        <a href="#contact" class="btn btn-gold">Discover Our School →</a>
+        <a href="#about" class="btn btn-outline">Learn More</a>
+      </div>
+      <div class="hero-badges">
+        <div class="hero-badge"><strong>23+</strong><span>Years of Excellence</span></div>
+        <div class="hero-badge"><strong>4,800+</strong><span>Alumni Worldwide</span></div>
+        <div class="hero-badge"><strong>100%</strong><span>Board Pass Rate</span></div>
+        <div class="hero-badge"><strong>120+</strong><span>Qualified Faculty</span></div>
+      </div>
+    </div>
+    <div class="hero-image-side">
+      <div class="hero-img-frame">
+        <img src="https://images.unsplash.com/photo-1529390079861-591de354faf5?w=700&q=85" alt="Students at Aspan Education Foundation">
+      </div>
+      <div class="hero-pill">
+        <div class="hero-pill-icon">🏆</div>
+        <div>
+          <div style="font-size:11px;color:#6b7280">Best School Award</div>
+          <div>Anand 2026</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <svg class="hero-wave" viewBox="0 0 1440 60" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <path d="M0 60 Q360 0 720 40 Q1080 80 1440 20 L1440 60 Z" fill="#FAF8F1"/>
+  </svg>
+</section>
+
+<!-- PILLARS -->
+<div class="pillars">
+  <div class="container">
+    <div class="pillar"><div class="pillar-icon">📖</div><h4>Academic Excellence</h4><p>CBSE curriculum with enrichment</p></div>
+    <div class="pillar"><div class="pillar-icon">🌱</div><h4>Holistic Development</h4><p>Mind, body, and character</p></div>
+    <div class="pillar"><div class="pillar-icon">🏛️</div><h4>Modern Infrastructure</h4><p>State-of-the-art campus</p></div>
+    <div class="pillar"><div class="pillar-icon">🛡️</div><h4>Safe & Caring Environment</h4><p>Secure and nurturing campus</p></div>
+  </div>
+</div>
+
+<!-- HOME ABOUT PREVIEW -->
+<section class="section" style="background:var(--cream);">
+  <div class="container">
+    <div class="about-grid">
+      <div class="about-img-wrap">
+        <div class="about-img-main">
+          <img src="https://images.unsplash.com/photo-1503676260728-1c00da094a0b?w=700&q=80" alt="Students reading">
+        </div>
+        <div class="about-img-accent">
+          <img src="https://images.unsplash.com/photo-1546410531-bb4caa6b424d?w=400&q=80" alt="Classroom">
+        </div>
+      </div>
+      <div class="about-content">
+        <div class="eyebrow">About Our School</div>
+        <h2 class="section-title">Shaping Future Leaders Since 2001</h2>
+        <p style="color:var(--muted);line-height:1.75;margin-bottom:12px;">At Aspan Education Foundation, we believe every child carries boundless potential. Our mission is to cultivate it through world-class academics, strong values, and an environment where curiosity thrives.</p>
+        <p style="color:var(--muted);line-height:1.75;">Affiliated with CBSE and guided by an experienced faculty of 120+ educators, we prepare students not just to succeed in examinations, but to lead meaningful, purposeful lives.</p>
+        <div class="about-features">
+          <div class="about-feat"><div class="about-feat-icon">🎓</div><div><h5>CBSE Affiliated Curriculum</h5><p>Structured national curriculum paired with international best practices</p></div></div>
+          <div class="about-feat"><div class="about-feat-icon">👨‍🏫</div><div><h5>Experienced Faculty</h5><p>120+ qualified teachers with an average of 12 years in education</p></div></div>
+          <div class="about-feat"><div class="about-feat-icon">🏅</div><div><h5>Award-Winning Institution</h5><p>Recognized as Best School in Bangalore by Karnataka Education Board</p></div></div>
+        </div>
+        <a href="#about" class="btn btn-forest">Know More →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROGRAMS -->
+<section class="section programs-bg" id="programs">
+  <div class="container">
+    <div class="center">
+      <div class="eyebrow">What We Offer</div>
+      <h2 class="section-title">Our Academic Programs</h2>
+      <p class="section-sub">A comprehensive range of academic and co-curricular programs designed for every stage of learning.</p>
+    </div>
+    <div class="programs-grid">
+      <div class="program-card"><div class="prog-icon">📚</div><h3>Primary Education</h3><span class="grades">Grades 1–5</span><p>Foundational learning that sparks curiosity, builds reading, numeracy, and social skills in a joyful setting.</p><a href="#contact" class="prog-link">Enquire →</a></div>
+      <div class="program-card"><div class="prog-icon">🔬</div><h3>Middle School</h3><span class="grades">Grades 6–8</span><p>Critical thinking, lab science, and electives that help students discover their passions and academic strengths.</p><a href="#contact" class="prog-link">Enquire →</a></div>
+      <div class="program-card"><div class="prog-icon">🎓</div><h3>High School</h3><span class="grades">Grades 9–12</span><p>Rigorous CBSE board preparation with streams in Science, Commerce, and Humanities. 100% board success rate.</p><a href="#contact" class="prog-link">Enquire →</a></div>
+      <div class="program-card"><div class="prog-icon">🏆</div><h3>Co-Curricular</h3><span class="grades">All Grades</span><p>Sports, performing arts, robotics, debate, and 30+ clubs nurturing talent beyond the classroom.</p><a href="#contact" class="prog-link">Enquire →</a></div>
+    </div>
+  </div>
+</section>
+
+<!-- ACHIEVEMENTS -->
+<div class="achievement-banner">
+  <div class="container">
+    <div class="achievement-grid">
+      <div class="achievement-item"><strong>100%</strong><span>Board Exam Pass Rate</span></div>
+      <div class="achievement-item"><strong>42</strong><span>National Award Winners</span></div>
+      <div class="achievement-item"><strong>4,800+</strong><span>Alumni in Leading Careers</span></div>
+      <div class="achievement-item"><strong>23</strong><span>Years of Excellence</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- FACILITIES -->
+<section class="section" id="facilities" style="background:white;">
+  <div class="container">
+    <div class="facilities-grid">
+      <div class="facilities-left">
+        <div class="eyebrow">Campus Life</div>
+        <h2 class="section-title">World-Class Facilities for Holistic Growth</h2>
+        <p>Our 8-acre campus is built to inspire. Every corner is designed to support academic, physical, and creative development.</p>
+        <div class="fac-list">
+          <div class="fac-item">Smart classrooms with interactive boards</div>
+          <div class="fac-item">Modern science and computer labs</div>
+          <div class="fac-item">Olympic-standard sports grounds</div>
+          <div class="fac-item">Library with 20,000+ volumes</div>
+          <div class="fac-item">Dedicated arts and music studios</div>
+          <div class="fac-item">24/7 CCTV campus security</div>
+        </div>
+        <a href="#contact" class="btn btn-gold" style="margin-top:28px;">Enquire Now →</a>
+      </div>
+      <div class="facilities-imgs">
+        <div class="fac-img"><img src="https://images.unsplash.com/photo-1583468982228-19f19164aee2?w=800&q=80" alt="School building"></div>
+        <div class="fac-img"><img src="https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?w=400&q=80" alt="Laboratory"></div>
+        <div class="fac-img"><img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=400&q=80" alt="Library"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WHY CHOOSE -->
+<section class="section" style="background:var(--cream);">
+  <div class="container">
+    <div class="center">
+      <div class="eyebrow">Why Manjunath</div>
+      <h2 class="section-title">Why Families Choose Us</h2>
+    </div>
+    <div class="why-grid">
+      <div class="why-card"><div class="why-num">01</div><div><h4>Expert Faculty</h4><p>Our teachers are subject-matter specialists who continuously grow through professional development programs and global workshops.</p></div></div>
+      <div class="why-card"><div class="why-num">02</div><div><h4>Personalized Learning</h4><p>Small class sizes and individual attention plans ensure every student advances at their own pace without being left behind.</p></div></div>
+      <div class="why-card"><div class="why-num">03</div><div><h4>Vibrant Co-Curricular</h4><p>From robotics and debate to classical dance and cricket, we offer over 30 activities that develop leadership and teamwork.</p></div></div>
+      <div class="why-card"><div class="why-num">04</div><div><h4>Strong Parent Partnership</h4><p>Our active parent community and transparent communication keep families engaged every step of the way.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="section testimonials-bg" id="testimonials">
+  <div class="container">
+    <div class="center">
+      <div class="eyebrow">Parent Voices</div>
+      <h2 class="section-title">What Parents Say</h2>
+    </div>
+    <div class="testimonial-track">
+      <div class="testimonial-card">
+        <div class="quote-mark">"</div>
+        <p>Aspan Education Foundation has given our child the best learning environment. The teachers are genuinely invested in every student's growth.</p>
+        <div class="testimonial-author">
+          <div class="author-avatar"><img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=100&q=80" alt="Ramesh Kumar"></div>
+          <div><div class="author-name">Ramesh Kumar</div><div class="author-role">Parent — Grade 8</div></div>
+        </div>
+      </div>
+      <div class="testimonial-card">
+        <div class="quote-mark">"</div>
+        <p>My daughter's confidence has soared since joining MIS. The balance of academics and activities is exactly what we were looking for.</p>
+        <div class="testimonial-author">
+          <div class="author-avatar" style="background:var(--terra);">S</div>
+          <div><div class="author-name">Sunita Rao</div><div class="author-role">Parent — Grade 5</div></div>
+        </div>
+      </div>
+      <div class="testimonial-card">
+        <div class="quote-mark">"</div>
+        <p>Both my sons study here and I cannot imagine a better school. The faculty, facilities, and the caring administration make it a second home.</p>
+        <div class="testimonial-author">
+          <div class="author-avatar" style="background:var(--sage);">A</div>
+          <div><div class="author-name">Arvind Nair</div><div class="author-role">Parent — Grades 6 &amp; 10</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========================================================= ABOUT SECTION -->
+<section id="about" style="background:var(--forest);padding:72px 0 0;">
+  <div class="container" style="padding-bottom:48px;">
+    <div class="center">
+      <div class="eyebrow" style="color:var(--gold);">
+        <span style="display:inline-block;width:32px;height:2px;background:var(--gold);vertical-align:middle;margin-right:8px;"></span>
+        About Our School
+        <span style="display:inline-block;width:32px;height:2px;background:var(--gold);vertical-align:middle;margin-left:8px;"></span>
+      </div>
+      <h2 class="section-title" style="color:white;">Everything About Aspan Education Foundation</h2>
+      <p class="section-sub" style="color:rgba(255,255,255,.65);margin:0 auto;">Our vision, story, leadership, and the values that drive us every day.</p>
+    </div>
+  </div>
+</section>
+
+<!-- VISION & MISSION -->
+<section class="section" style="background:white;">
+  <div class="container">
+    <div class="center" style="margin-bottom:36px;">
+      <div class="eyebrow">Foundation</div>
+      <h2 class="section-title">Our Vision & Mission</h2>
+    </div>
+    <div class="vision-mission-grid">
+      <div class="info-card" style="border-top:4px solid var(--gold);">
+        <div class="info-card-icon">🌟</div>
+        <h3>Our Vision</h3>
+        <p>To be a globally recognized institution that shapes compassionate, innovative, and responsible citizens who make a meaningful difference in the world.</p>
+      </div>
+      <div class="info-card" style="border-top:4px solid var(--forest);">
+        <div class="info-card-icon">🎯</div>
+        <h3>Our Mission</h3>
+        <p>To provide an enriching education experience that balances academic rigour with character development, equipping every student to thrive in a rapidly changing world.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SCHOOL STORY -->
+<section class="section" style="background:var(--cream);">
+  <div class="container">
+    <div class="about-grid">
+      <div class="about-img-wrap">
+        <div class="about-img-main">
+          <img src="https://images.unsplash.com/photo-1580582932707-520aed937b7b?w=700&q=80" alt="School building">
+        </div>
+        <div class="about-img-accent">
+          <img src="https://images.unsplash.com/photo-1529390079861-591de354faf5?w=400&q=80" alt="Students">
+        </div>
+      </div>
+      <div class="about-content">
+        <div class="eyebrow">Our Story</div>
+        <h2 class="section-title">Two Decades of Building Excellence</h2>
+        <p style="color:var(--muted);line-height:1.8;margin-bottom:14px;">Aspan Education Foundation was founded in 2001 by Dr. Manjunath Rao with a simple yet powerful belief: that every child, given the right environment and guidance, can achieve extraordinary things.</p>
+        <p style="color:var(--muted);line-height:1.8;margin-bottom:14px;">Starting with 120 students and 12 faculty members in a single building, we have grown into a thriving institution with over 2,400 current students, 120 educators, and an 8-acre modern campus.</p>
+        <p style="color:var(--muted);line-height:1.8;">Today, our 4,800+ alumni are doctors, engineers, entrepreneurs, artists, and community leaders — living proof that the Manjunath way works.</p>
+        <div class="stat-trio">
+          <div class="stat-box"><div class="num">2001</div><div class="lbl">Year Founded</div></div>
+          <div class="stat-box"><div class="num">2,400+</div><div class="lbl">Current Students</div></div>
+          <div class="stat-box"><div class="num">8 Acres</div><div class="lbl">Modern Campus</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- LEADERSHIP -->
+<section class="section" style="background:white;">
+  <div class="container">
+    <div class="center">
+      <div class="eyebrow">The People Behind MIS</div>
+      <h2 class="section-title">Our Leadership Team</h2>
+      <p class="section-sub">Dedicated educators and administrators who make the Manjunath vision a daily reality.</p>
+    </div>
+    <div class="leader-grid">
+      <div class="leader-card">
+        <div class="leader-avatar"><img src="https://images.unsplash.com/photo-1560250097-0b93528c311a?w=200&q=80" alt="Chairman"></div>
+        <h3 style="font-family:var(--ff-display);font-size:18px;color:var(--forest);margin-bottom:4px;">Dr. Suresh Manjunath</h3>
+        <span class="leader-role">Founder & Chairman</span>
+        <p style="font-size:13.5px;color:var(--muted);line-height:1.65;">Ph.D. in Education from IISc. 30+ years dedicated to transforming India's education landscape.</p>
+      </div>
+      <div class="leader-card">
+        <div class="leader-avatar"><img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=200&q=80" alt="Principal"></div>
+        <h3 style="font-family:var(--ff-display);font-size:18px;color:var(--forest);margin-bottom:4px;">Mrs. Priya Nair</h3>
+        <span class="leader-role">Principal</span>
+        <p style="font-size:13.5px;color:var(--muted);line-height:1.65;">M.Ed. from TISS Mumbai. 20 years in progressive education with a focus on student well-being.</p>
+      </div>
+      <div class="leader-card">
+        <div class="leader-avatar"><img src="https://images.unsplash.com/photo-1556157382-97eda2f9e2bf?w=200&q=80" alt="VP"></div>
+        <h3 style="font-family:var(--ff-display);font-size:18px;color:var(--forest);margin-bottom:4px;">Mr. Arun Sharma</h3>
+        <span class="leader-role">Vice Principal & HOD Science</span>
+        <p style="font-size:13.5px;color:var(--muted);line-height:1.65;">B.Tech IIT Delhi, B.Ed. 15 years driving school innovation and academic excellence initiatives.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ACCREDITATION -->
+<section class="section" style="background:var(--cream);">
+  <div class="container center">
+    <div class="eyebrow">Recognition</div>
+    <h2 class="section-title">Awards & Affiliations</h2>
+    <div class="award-row">
+      <div class="award-box"><div class="ico">🏛️</div><div class="ttl">CBSE Affiliated</div><div class="sub">Since 2001</div></div>
+      <div class="award-box"><div class="ico">🏆</div><div class="ttl">Best School Award</div><div class="sub">Karnataka 2024</div></div>
+      <div class="award-box"><div class="ico">🌐</div><div class="ttl">ISO Certified</div><div class="sub">9001:2015</div></div>
+      <div class="award-box"><div class="ico">📰</div><div class="ttl">Top 10 Schools</div><div class="sub">Times of India 2023</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ========================================================= CONTACT -->
+<section class="section" id="contact" style="background:white;">
+  <div class="container">
+    <div class="center">
+      <div class="eyebrow">Get In Touch</div>
+      <h2 class="section-title">Admissions & Enquiries</h2>
+      <p class="section-sub">We'd love to hear from you. Reach out for admissions, campus visits, or any questions.</p>
+    </div>
+    <div class="contact-grid">
+      <div class="contact-info">
+        <h3>We're Here to Help</h3>
+        <p>Our admissions team is available Monday to Saturday, 9 AM – 5 PM. Book a campus tour and experience the Manjunath difference in person.</p>
+        <div class="contact-items">
+          <div class="contact-item">
+            <div class="c-icon">📞</div>
+            <div><div class="c-label">Phone</div><div class="c-val">+91 87809 72908</div></div>
+          </div>
+          <div class="contact-item">
+            <div class="c-icon">✉</div>
+            <div><div class="c-label">Email</div><div class="c-val">info@mis.edu.in</div></div>
+          </div>
+          <div class="contact-item">
+            <div class="c-icon">📍</div>
+            <div><div class="c-label">Address</div><div class="c-val">Manjunath Nagar, Bangalore, Karnataka 560001</div></div>
+          </div>
+          <div class="contact-item">
+            <div class="c-icon">🕐</div>
+            <div><div class="c-label">Office Hours</div><div class="c-val">Mon – Sat: 9:00 AM – 5:00 PM</div></div>
+          </div>
+        </div>
+        <div style="margin-top:28px;padding:20px;background:rgba(11,61,46,.06);border-radius:12px;border-left:4px solid var(--gold);">
+          <div style="font-weight:600;font-size:14px;color:var(--forest);margin-bottom:6px;">Quick Connect on WhatsApp</div>
+          <a href="https://wa.me/918780972908?text=Hello%2C%20I%20would%20like%20to%20enquire%20about%20admissions%20at%20Manjunath%20International%20School." target="_blank" class="btn btn-gold" style="font-size:13px;padding:10px 20px;">
+            💬 Chat on WhatsApp
+          </a>
+        </div>
+      </div>
+      <div class="contact-form">
+        <h3>Send Us a Message</h3>
+        <form id="contactForm">
+          <div class="form-row">
+            <div class="form-group">
+              <label>Parent / Guardian Name *</label>
+              <input type="text" placeholder="Your full name" required>
+            </div>
+            <div class="form-group">
+              <label>Phone Number *</label>
+              <input type="tel" placeholder="+91 XXXXX XXXXX" required>
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Email Address *</label>
+            <input type="email" placeholder="you@email.com" required>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label>Child's Grade (Applying For)</label>
+              <select>
+                <option value="">Select Grade</option>
+                <option>Grade 1</option><option>Grade 2</option><option>Grade 3</option>
+                <option>Grade 4</option><option>Grade 5</option><option>Grade 6</option>
+                <option>Grade 7</option><option>Grade 8</option><option>Grade 9</option>
+                <option>Grade 10</option><option>Grade 11</option><option>Grade 12</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>Enquiry Type</label>
+              <select>
+                <option>Admission Enquiry</option>
+                <option>Campus Visit</option>
+                <option>Fee Structure</option>
+                <option>Scholarship</option>
+                <option>Other</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Message</label>
+            <textarea placeholder="Tell us about your child or any questions you have..."></textarea>
+          </div>
+          <button type="submit" class="btn btn-forest form-submit">Send Message →</button>
+        </form>
+      </div>
+    </div>
+    <!-- Map placeholder -->
+    <div class="map-wrap">
+      <div style="text-align:center;">
+        <div style="font-size:48px;margin-bottom:12px;">📍</div>
+        <div style="font-size:16px;font-weight:600;color:var(--forest);">Aspan Education Foundation</div>
+        <div style="font-size:13px;color:var(--muted);margin-top:4px;">Bangalore, Karnataka, India</div>
+        <a href="https://maps.google.com/?q=Bangalore+Karnataka" target="_blank" class="btn btn-forest" style="margin-top:16px;font-size:13px;padding:10px 20px;">Open in Google Maps</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA BAND -->
+<section style="background:var(--forest);padding:64px 0;text-align:center;">
+  <div class="container">
+    <div class="eyebrow" style="justify-content:center;">Join Us</div>
+    <h2 class="section-title" style="color:white;margin-bottom:14px;">Begin Your Child's Journey Today</h2>
+    <p style="color:rgba(255,255,255,.65);max-width:480px;margin:0 auto 32px;">Seats for 2025–26 are filling up. Schedule a campus visit and see the Manjunath difference in person.</p>
+    <div style="display:flex;gap:14px;justify-content:center;flex-wrap:wrap;">
+      <a href="#contact" class="btn btn-gold">Apply for Admission →</a>
+      <a href="https://wa.me/918780972908" class="btn btn-outline" target="_blank">💬 WhatsApp Us</a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="footer-logo">
+          <svg viewBox="0 0 48 48" fill="none" width="30">
+            <path d="M14 32 L24 14 L34 32" stroke="#D4AF37" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+            <path d="M18 26 L30 26" stroke="#D4AF37" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <strong>Aspan Education Foundation</strong>
+        <p>Nurturing young minds since 2001. Committed to academic excellence and holistic development in a caring, modern environment.</p>
+        <div style="font-size:12px;color:rgba(255,255,255,.4);font-style:italic;margin-top:8px;">Learn • Grow • Achieve</div>
+        <div class="footer-socials">
+          <a href="#">f</a><a href="#">▶</a><a href="#">in</a><a href="#">◎</a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="#home">Home</a></li>
+          <li><a href="#about">About Us</a></li>
+          <li><a href="#programs">Programs</a></li>
+          <li><a href="#facilities">Facilities</a></li>
+          <li><a href="#testimonials">Parent Stories</a></li>
+          <li><a href="#contact">Contact Us</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Programs</h4>
+        <ul>
+          <li><a href="#programs">Primary (Gr 1–5)</a></li>
+          <li><a href="#programs">Middle (Gr 6–8)</a></li>
+          <li><a href="#programs">High School (Gr 9–12)</a></li>
+          <li><a href="#programs">Co-Curricular</a></li>
+          <li><a href="#programs">Sports</a></li>
+          <li><a href="#programs">Arts & Culture</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Stay Updated</h4>
+        <p>Get school news, events, and announcements in your inbox.</p>
+        <div class="footer-newsletter">
+          <form onsubmit="return false;">
+            <input type="email" placeholder="Your email address">
+            <button type="submit">Go</button>
+          </form>
+        </div>
+        <div style="margin-top:20px;display:flex;flex-direction:column;gap:8px;">
+          <div style="font-size:13px;color:rgba(255,255,255,.6);">📞 +91 87809 72908</div>
+          <div style="font-size:13px;color:rgba(255,255,255,.6);">✉ info@mis.edu.in</div>
+          <div style="font-size:13px;color:rgba(255,255,255,.6);">📍 Bangalore, Karnataka, India</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div style="background:rgba(0,0,0,.2);">
+    <div class="container">
+      <div class="footer-bottom">
+        <span>© 2024 Aspan Education Foundation. All Rights Reserved.</span>
+        <div style="display:flex;gap:16px;">
+          <a href="#">Privacy Policy</a>
+          <a href="#">Terms of Use</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- FLOATING CALL BUTTON (LEFT) -->
+<a href="tel:+918780972908" class="float-btn float-tel" aria-label="Call us">
+  <div class="float-label">Call Us</div>
+  <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+    <path d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1-9.4 0-17-7.6-17-17 0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1L6.6 10.8z"/>
+  </svg>
+</a>
+
+<!-- FLOATING WHATSAPP BUTTON (RIGHT) -->
+<a href="https://wa.me/918780972908?text=Hello%2C%20I%20would%20like%20to%20enquire%20about%20admissions%20at%20Manjunath%20International%20School." class="float-btn float-wa" target="_blank" rel="noopener" aria-label="WhatsApp us">
+  <div class="float-label">WhatsApp</div>
+  <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+    <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+  </svg>
+</a>
+
+<!-- BACK TO TOP -->
+<button class="back-top" aria-label="Back to top">↑</button>
+
+<script>
+// Hamburger
+const hamburger = document.querySelector('.hamburger');
+const mobileMenu = document.querySelector('.mobile-menu');
+if (hamburger && mobileMenu) {
+  hamburger.addEventListener('click', () => mobileMenu.classList.toggle('open'));
+}
+
+// Back to top
+const backTop = document.querySelector('.back-top');
+window.addEventListener('scroll', () => {
+  if (backTop) backTop.classList.toggle('show', window.scrollY > 400);
+});
+if (backTop) backTop.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+
+// Active nav on scroll
+const sections = document.querySelectorAll('section[id], .hero[id]');
+const navAs = document.querySelectorAll('.nav-links a');
+window.addEventListener('scroll', () => {
+  let current = '';
+  sections.forEach(s => { if (window.scrollY >= s.offsetTop - 100) current = s.id; });
+  navAs.forEach(a => {
+    a.classList.toggle('active', a.getAttribute('href') === '#' + current);
+  });
+});
+
+// Contact form
+const form = document.getElementById('contactForm');
+if (form) {
+  form.addEventListener('submit', e => {
+    e.preventDefault();
+    const btn = form.querySelector('.form-submit');
+    btn.textContent = '✓ Message Sent! We\'ll contact you shortly.';
+    btn.style.background = '#0B3D2E';
+    btn.style.color = '#fff';
+    setTimeout(() => {
+      btn.textContent = 'Send Message →';
+      btn.style.background = '';
+      btn.style.color = '';
+      form.reset();
+    }, 4000);
+  });
+}
+</script>
+</body>
+</html>
